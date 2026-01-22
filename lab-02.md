@@ -130,33 +130,89 @@ In this plot, we define color and fill as an aesthetic of the plot
 because they both depend on the continent variable. Meanwhile, the alpha
 value is constant regardless of the result of any variable.
 
+``` r
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = continent,
+    y = plastic_waste_per_cap
+  )
+) +
+  geom_boxplot()
+```
+
+    ## Warning: Removed 51 rows containing non-finite outside the scale range
+    ## (`stat_boxplot()`).
+
+![](lab-02_files/figure-gfm/unnamed-chunk-6-1.png)<!-- -->
+
 ### Exercise 3
 
-Remove this text, and add your answer for Exercise 3 here.
+In violin plots, we can see exactly how the data is distributed at
+certain points using specific curves, not just key points such as
+quartiles and minimums and maximums. Meanwhile, boxplots show those
+exact statistics such as median, mode, quartiles and minimums and
+maximums as well as outiers.
 
 ``` r
-# insert code here
+ggplot(plastic_waste, aes(x = continent, y = plastic_waste_per_cap)) +
+  geom_violin()
 ```
+
+    ## Warning: Removed 51 rows containing non-finite outside the scale range
+    ## (`stat_ydensity()`).
+
+![](lab-02_files/figure-gfm/plastic-waste-violin-1.png)<!-- -->
 
 ### Exercise 4
 
-Remove this text, and add your answer for Exercise 4 here.
+There seems to be a strong positive relationship between plastic waste
+per capita and mismanaged plastic waste per capita (with the exception
+of trinidad and tobago). With regards to continent levels, it seems as
+though that, for the most part, the data is similar, however the North
+American data somewhat strays from the trend in that the relationship is
+less steep.
+
+Neither of the other pairs of data (waste per cap paired with both
+coastal population and total population) looks any more strongly
+linearly associated than the first two pairs. However, the data points
+seem to be all closer together.
 
 ``` r
-# insert code here
+ggplot(plastic_waste, aes(x=plastic_waste_per_cap, y=mismanaged_plastic_waste_per_cap)) +  geom_point()
 ```
 
-``` r
-# insert code here
-```
+    ## Warning: Removed 51 rows containing missing values or values outside the scale range
+    ## (`geom_point()`).
+
+![](lab-02_files/figure-gfm/plastic-waste-mismanaged-1.png)<!-- -->
 
 ``` r
-# insert code here
+ggplot(plastic_waste, aes(x=plastic_waste_per_cap, y=mismanaged_plastic_waste_per_cap, color = continent,)) +  geom_point()
 ```
 
+    ## Warning: Removed 51 rows containing missing values or values outside the scale range
+    ## (`geom_point()`).
+
+![](lab-02_files/figure-gfm/plastic-waste-mismanaged-continent-1.png)<!-- -->
+
 ``` r
-# insert code here
+ggplot(plastic_waste, aes(x=plastic_waste_per_cap, y=total_pop, color=continent)) +  geom_point()
 ```
+
+    ## Warning: Removed 61 rows containing missing values or values outside the scale range
+    ## (`geom_point()`).
+
+![](lab-02_files/figure-gfm/plastic-waste-population-total-1.png)<!-- -->
+
+``` r
+ggplot(plastic_waste, aes(x=plastic_waste_per_cap, y=coastal_pop, color=continent)) +  geom_point()
+```
+
+    ## Warning: Removed 51 rows containing missing values or values outside the scale range
+    ## (`geom_point()`).
+
+![](lab-02_files/figure-gfm/plastic-waste-population-coastal-1.png)<!-- -->
 
 ### Exercise 5
 
