@@ -139,7 +139,10 @@ ggplot(plastic_waste, aes(x=plastic_waste_per_cap, y=coastal_pop, color=continen
 Remove this text, and add your answer for Exercise 5 here.
 
 ```{r recreate-viz}
-# insert code here
+plastic_waste %>%
+  filter(plastic_waste_per_cap < 3)%>%
+ggplot(
+  aes(x = coastal_pop / total_pop, y = plastic_waste_per_cap)) + geom_point(aes(color = continent)) + geom_smooth()
 ```
 
-
+I worked with Char but I couldn't figure out how to change the line to be black

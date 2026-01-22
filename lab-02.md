@@ -219,5 +219,21 @@ ggplot(plastic_waste, aes(x=plastic_waste_per_cap, y=coastal_pop, color=continen
 Remove this text, and add your answer for Exercise 5 here.
 
 ``` r
-# insert code here
+plastic_waste %>%
+  filter(plastic_waste_per_cap < 3)%>%
+ggplot(
+  aes(x = coastal_pop / total_pop, y = plastic_waste_per_cap)) + geom_point(aes(color = continent)) + geom_smooth()
 ```
+
+    ## `geom_smooth()` using method = 'loess' and formula = 'y ~ x'
+
+    ## Warning: Removed 10 rows containing non-finite outside the scale range
+    ## (`stat_smooth()`).
+
+    ## Warning: Removed 10 rows containing missing values or values outside the scale range
+    ## (`geom_point()`).
+
+![](lab-02_files/figure-gfm/recreate-viz-1.png)<!-- -->
+
+I worked with Char but I couldn’t figure out how to change the line to
+be black
