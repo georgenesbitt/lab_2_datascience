@@ -1,7 +1,7 @@
 ---
 title: "Lab 02 - Plastic waste"
-author: "Insert your name here"
-date: "Insert date here"
+author: "George Nesbitt"
+date: "01/22/2026"
 output: github_document
 ---
 
@@ -16,20 +16,78 @@ plastic_waste <- read.csv("data/plastic-waste.csv")
 ```
 
 ## Exercises
+```{r}
+ggplot(data = plastic_waste, aes(x = plastic_waste_per_cap)) +
+  geom_histogram(binwidth = 0.2)
+```
+```{r}
+plastic_waste %>%
+  filter(plastic_waste_per_cap > 3.5)
+```
 
 ### Exercise 1
 
-Remove this text, and add your answer for Exercise 1 here.
+According to the below color coded histograms, the plastic waste per capita output is mostly similar among all continents. However, one North American country (Trinidad and Tobago) is a lone outlier with much more plastic waste per capita.
 
 ```{r plastic-waste-continent}
-# insert code here
+ggplot(
+  data = plastic_waste,
+  aes(x = plastic_waste_per_cap)
+) +
+  geom_density()
 ```
+
+```{r}
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent
+  )
+) +
+  geom_density()
+```
+
+```{r}
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent,
+    fill = continent
+  )
+) +
+  geom_density()
+```
+```{r}
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent,
+    fill = continent
+  )
+) +
+  geom_density(alpha = 0.7)
+```
+
+
 
 ### Exercise 2
 
 ```{r plastic-waste-density}
-# insert code here
+ggplot(
+  data = plastic_waste,
+  mapping = aes(
+    x = plastic_waste_per_cap,
+    color = continent,
+    fill = continent
+  )
+) +
+  geom_density(alpha = 0.3)
 ```
+
+In this plot, we define color and fill as an aesthetic of the plot because they both depend on the continent variable. Meanwhile, the alpha value is constant regardless of the result of any variable. 
 
 ### Exercise 3
 
